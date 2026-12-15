@@ -36,4 +36,13 @@ import ContactSection from "../components/sections/ContactSection.vue";
   padding-left: 1.5rem;
   padding-right: 1.5rem;
 }
+
+@media (max-width: 768px) {
+  .content {
+    padding-top: 68px;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
+  }
+}
 </style>

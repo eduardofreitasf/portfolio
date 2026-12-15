@@ -138,6 +138,7 @@ body {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   margin-bottom: 2rem;
+  scroll-margin-top: 76px;
 }
 
 .navbar {
@@ -245,4 +246,50 @@ body {
   color: var(--color-text-subtle);
   line-height: 1.65;
   margin: 0.75rem 0 0 0;
+}
+
+/* =========================================
+   Mobile Responsive Layout & Timeline
+   ========================================= */
+@media (max-width: 768px) {
+  .section {
+    padding: 1.25rem 1rem;
+    margin-bottom: 1rem;
+    border-radius: var(--radius-md);
+    scroll-margin-top: 68px;
+  }
+
+  .section h2 {
+    font-size: 1.35rem;
+    margin-top: 0;
+  }
+
+  .timeline {
+    padding-left: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .timeline-item {
+    padding: 0 0 1.25rem 1.15rem;
+  }
+
+  .timeline-dot {
+    left: -0.45rem;
+    top: 0.35rem;
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  .timeline-content {
+    padding: 0.875rem 1rem;
+  }
+
+  .timeline-header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .timeline-date {
+    font-size: 0.75rem;
+  }
 }
