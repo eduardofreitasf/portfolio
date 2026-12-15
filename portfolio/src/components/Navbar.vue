@@ -1,37 +1,106 @@
 <template>
   <nav class="navbar" aria-label="Main navigation">
-    <div class="logo">
+    <a href="#home" class="logo" @click="closeMenu">
       <span class="logo-full">Eduardo Freitas Fernandes</span>
       <span class="logo-short">Eduardo Fernandes</span>
+    </a>
+
+    <div class="navbar-end">
+      <button
+        class="theme-toggle mobile-theme-toggle"
+        @click="toggleTheme"
+        :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+      >
+        <svg
+          v-if="isDark"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path
+            stroke-linecap="round"
+            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+          />
+        </svg>
+        <svg
+          v-else
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+          />
+        </svg>
+      </button>
+
+      <button
+        class="menu-toggle"
+        @click="isOpen = !isOpen"
+        :aria-expanded="isOpen"
+        aria-controls="nav-drawer"
+        aria-label="Toggle navigation menu"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path
+            v-if="!isOpen"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M4 6h16M4 12h16M4 18h16"
+          />
+          <path
+            v-else
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M6 18L18 6M6 6l12 12"
+          />
+        </svg>
+      </button>
     </div>
 
-    <button
-      class="menu-toggle"
-      @click="isOpen = !isOpen"
-      aria-label="Toggle menu"
-    >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-      >
-        <path
-          v-if="!isOpen"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M4 6h16M4 12h16M4 18h16"
-        />
-        <path
-          v-else
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M6 18L18 6M6 6l12 12"
-        />
-      </svg>
-    </button>
+    <div
+      class="drawer-backdrop"
+      :class="{ 'is-open': isOpen }"
+      aria-hidden="true"
+      @click="closeMenu"
+    ></div>
 
-    <ul class="nav-links" :class="{ 'is-open': isOpen }">
+    <ul id="nav-drawer" class="nav-links" :class="{ 'is-open': isOpen }">
+      <li class="drawer-header">
+        <span class="drawer-title">Menu</span>
+        <button
+          class="drawer-close"
+          @click="closeMenu"
+          aria-label="Close navigation menu"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+      </li>
       <li>
         <a
           href="#about"
@@ -88,13 +157,13 @@
           >Contacts</a
         >
       </li>
-      <li>
+      <li class="nav-cv-item">
         <a
           href="/cv.pdf"
           class="cv-btn"
           target="_blank"
           rel="noopener noreferrer"
-          @click="isOpen = false"
+          @click="closeMenu"
           >CV</a
         >
       </li>
@@ -103,10 +172,12 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref, watch, onMounted, onUnmounted } from "vue";
 import { useScrollSpy } from "../composables/useScrollSpy.js";
+import { useTheme } from "../composables/useTheme.js";
 
 const isOpen = ref(false);
+const { isDark, toggleTheme } = useTheme();
 const { activeSection } = useScrollSpy([
   "about",
   "experience",
@@ -116,6 +187,29 @@ const { activeSection } = useScrollSpy([
   "education",
   "contact",
 ]);
+
+const closeMenu = () => {
+  isOpen.value = false;
+};
+
+const handleKeydown = (event) => {
+  if (event.key === "Escape" && isOpen.value) {
+    closeMenu();
+  }
+};
+
+watch(isOpen, (open) => {
+  document.body.style.overflow = open ? "hidden" : "";
+});
+
+onMounted(() => {
+  window.addEventListener("keydown", handleKeydown);
+});
+
+onUnmounted(() => {
+  window.removeEventListener("keydown", handleKeydown);
+  document.body.style.overflow = "";
+});
 </script>
 
 <style scoped>
@@ -138,6 +232,8 @@ const { activeSection } = useScrollSpy([
   font-weight: 700;
   font-size: 1.15rem;
   white-space: nowrap;
+  color: var(--color-text);
+  text-decoration: none;
 }
 
 .logo-short {
@@ -146,9 +242,21 @@ const { activeSection } = useScrollSpy([
 
 /* Right-side group: theme toggle + hamburger */
 .navbar-end {
-  display: flex;
+  display: none;
   align-items: center;
   gap: 0.25rem;
+}
+
+.mobile-theme-toggle {
+  display: none;
+}
+
+.drawer-backdrop {
+  display: none;
+}
+
+.drawer-header {
+  display: none;
 }
 
 .theme-toggle {
@@ -250,42 +358,145 @@ const { activeSection } = useScrollSpy([
 
 /* Responsive Rules */
 @media (max-width: 1024px) {
+  .navbar {
+    padding: 0.65rem 1rem;
+    min-height: 56px;
+    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
   .logo-full {
     display: none;
   }
+
   .logo-short {
     display: inline;
+    font-size: 1.05rem;
+  }
+
+  .navbar-end {
+    display: flex;
   }
 
   .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: var(--radius-sm);
+  }
+
+  .drawer-backdrop {
     display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 150;
+  }
+
+  .drawer-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
   }
 
   .nav-links {
-    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100dvh;
+    width: min(80vw, 300px);
     flex-direction: column;
-    width: 100%;
-    position: absolute;
-    top: 100%;
-    left: 0;
+    align-items: stretch;
+    gap: 0.25rem;
     background: var(--color-surface);
-    border-bottom: 1px solid var(--color-border);
-    padding: 1rem 0;
-    box-shadow: var(--shadow-menu);
+    border-left: 1px solid var(--color-border);
+    padding: 1rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
+    box-shadow: var(--shadow-lg);
+    transform: translateX(100%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 200;
+    box-sizing: border-box;
+    overflow-y: auto;
   }
 
   .nav-links.is-open {
+    transform: translateX(0);
+  }
+
+  .drawer-header {
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.25rem 0.25rem 0.75rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .drawer-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+  }
+
+  .drawer-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: none;
+    color: var(--color-text-nav);
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+  }
+
+  .drawer-close svg {
+    width: 22px;
+    height: 22px;
   }
 
   .nav-links li {
     width: 100%;
-    text-align: center;
-    padding: 0.5rem 0;
   }
 
-  .navbar {
-    flex-wrap: wrap;
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 0.85rem;
+    font-size: 1rem;
+    border-radius: var(--radius-md);
+  }
+
+  .nav-cv-item {
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+
+  .nav-links a.cv-btn {
+    justify-content: center;
+    background: var(--color-accent);
+    color: var(--color-surface);
+    border-color: var(--color-accent);
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-theme-toggle {
+    display: flex;
+    width: 44px;
+    height: 44px;
   }
 }
 </style>

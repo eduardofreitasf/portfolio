@@ -80,4 +80,10 @@ const { isDark, toggleTheme } = useTheme();
   transform: translateY(-3px);
   box-shadow: var(--shadow-lg);
 }
+
+@media (max-width: 768px) {
+  .theme-fab {
+    display: none;
+  }
+}
 </style>
