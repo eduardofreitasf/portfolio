@@ -90,7 +90,7 @@
       </li>
       <li>
         <a
-          href="/portfolio/cv.pdf"
+          href="/cv.pdf"
           class="cv-btn"
           target="_blank"
           rel="noopener noreferrer"
