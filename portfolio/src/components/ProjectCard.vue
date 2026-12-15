@@ -63,10 +63,26 @@ defineProps({
   gap: 0.5rem;
 }
 
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-  border-left-color: var(--color-accent-dark);
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-left-color: var(--color-accent-dark);
+  }
+}
+
+.card:active {
+  transform: scale(0.985);
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 1.15rem;
+  }
+
+  .arrow-icon {
+    color: var(--color-accent);
+  }
 }
 
 /* Top row: GitHub icon left, arrow icon right */

@@ -1,6 +1,9 @@
 <template>
   <SectionWrapper id="certifications">
-    <h2>Certifications</h2>
+    <div class="section-header">
+      <h2>Certifications</h2>
+      <span class="swipe-hint" aria-hidden="true">Swipe &rarr;</span>
+    </div>
     <div class="certifications-grid">
       <article
         v-for="cert in certifications"
@@ -38,6 +41,21 @@ const openCertification = (link) => {
 </script>
 
 <style scoped>
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.swipe-hint {
+  display: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+}
+
 .certifications-grid {
   display: grid;
   gap: 1rem;
@@ -112,5 +130,36 @@ const openCertification = (link) => {
   margin: 0;
   color: var(--color-text-subtle);
   font-size: 0.92rem;
+}
+
+.cert-card--link:active {
+  transform: scale(0.985);
+}
+
+@media (max-width: 768px) {
+  .swipe-hint {
+    display: inline;
+  }
+
+  .certifications-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 0.875rem;
+    margin-top: 1rem;
+    padding: 0.25rem 0 0.75rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .certifications-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cert-card {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+    padding: 0.95rem 1rem;
+  }
 }
 </style>
