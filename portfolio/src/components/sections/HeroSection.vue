@@ -11,7 +11,16 @@
         </p>
 
         <div class="hero-actions">
-          <a href="#projects" class="hero-cta">View my work</a>
+          <div class="hero-cta-group">
+            <a href="#projects" class="hero-cta">View my work</a>
+            <a
+              href="/cv.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hero-cta hero-cta--secondary"
+              >View CV</a
+            >
+          </div>
           <div class="hero-icons">
             <a
               href="https://www.linkedin.com/in/eduardoffernandes/"
@@ -54,6 +63,7 @@
                 </svg>
               </a>
               <span class="tooltip">Academic projects &amp; coursework</span>
+              <span class="mobile-icon-label">Academic</span>
             </div>
           </div>
         </div>
@@ -234,30 +244,120 @@ import SectionWrapper from "../SectionWrapper.vue";
   opacity: 1;
 }
 
+.hero-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hero-cta--secondary {
+  display: none;
+  background: transparent;
+  color: var(--color-accent);
+  border: 1.5px solid var(--color-accent);
+  box-shadow: none;
+}
+
+.mobile-icon-label {
+  display: none;
+}
+
 @media (max-width: 768px) {
   .hero {
     flex-direction: column-reverse;
     text-align: center;
-    padding: 2rem 0;
-    gap: 2rem;
+    padding: 1.25rem 0 0.75rem;
+    gap: 1.25rem;
   }
 
-  .hero-tagline {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .hero-actions {
-    justify-content: center;
-  }
-
-  .hero-image-ring img {
-    width: 160px;
-    height: 160px;
+  .hero-greeting {
+    font-size: 0.9rem;
   }
 
   .hero-text h1 {
-    font-size: 2.2rem;
+    font-size: 1.95rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .hero-role {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-tagline {
+    font-size: 0.92rem;
+    margin: 0 auto 1.25rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    gap: 1.15rem;
+    width: 100%;
+  }
+
+  .hero-cta-group {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-cta {
+    flex: 1;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+  }
+
+  .hero-cta:active {
+    transform: scale(0.98);
+  }
+
+  .hero-cta--secondary {
+    display: inline-flex;
+  }
+
+  .hero-icons {
+    gap: 0.85rem;
+    justify-content: center;
+  }
+
+  .icon-link {
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border-radius: 50%;
+    background: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    box-sizing: border-box;
+  }
+
+  .icon-link:active {
+    transform: scale(0.94);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .tooltip {
+    display: none;
+  }
+
+  .tooltip-wrapper {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  .mobile-icon-label {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .hero-image-ring img {
+    width: 136px;
+    height: 136px;
   }
 }
 </style>
