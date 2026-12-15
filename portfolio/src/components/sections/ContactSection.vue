@@ -254,6 +254,22 @@ import SectionWrapper from "../SectionWrapper.vue";
 @media (max-width: 768px) {
   .contact-grid {
     grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .contact-item {
+    min-height: 56px;
+    padding: 0.875rem 1rem;
+  }
+
+  .contact-item:active {
+    transform: scale(0.985);
+    border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  }
+
+  .contact-arrow {
+    color: var(--color-accent);
   }
 }
 </style>

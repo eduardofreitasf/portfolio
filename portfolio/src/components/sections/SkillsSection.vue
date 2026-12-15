@@ -99,4 +99,29 @@ import { skillGroups } from "../../data/skills.js";
   border-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
   color: var(--color-text);
 }
+
+@media (max-width: 768px) {
+  .skills-grid {
+    gap: 0.75rem;
+    margin-top: 1rem;
+    grid-template-columns: 1fr;
+  }
+
+  .skill-group {
+    padding: 0.95rem 1rem;
+  }
+
+  .skill-group-header {
+    margin-bottom: 0.7rem;
+  }
+
+  .skill-tags {
+    gap: 0.4rem;
+  }
+
+  .skill-tag {
+    font-size: 0.78rem;
+    padding: 0.25rem 0.6rem;
+  }
+}
 </style>
