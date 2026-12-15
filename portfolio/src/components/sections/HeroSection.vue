@@ -48,23 +48,6 @@
                 />
               </svg>
             </a>
-            <div class="tooltip-wrapper">
-              <a
-                href="https://github.com/eduardo106919"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="icon-link icon-link--academic"
-                aria-label="Academic GitHub"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.02c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.27-1.69-1.27-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.72-1.52-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.62 1.59.23 2.77.11 3.06.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.4-5.25 5.68.41.36.77 1.06.77 2.14v3.17c0 .31.21.66.79.55A10.99 10.99 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"
-                  />
-                </svg>
-              </a>
-              <span class="tooltip">Academic projects &amp; coursework</span>
-              <span class="mobile-icon-label">Academic</span>
-            </div>
           </div>
         </div>
       </div>
@@ -219,31 +202,6 @@ import SectionWrapper from "../SectionWrapper.vue";
   transform: translateY(-4px);
 }
 
-/* Tooltip */
-.tooltip-wrapper {
-  position: relative;
-}
-
-.tooltip {
-  position: absolute;
-  bottom: -2.2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--color-tooltip-bg);
-  color: var(--color-surface);
-  font-size: 0.75rem;
-  padding: 0.35rem 0.6rem;
-  border-radius: var(--radius-sm);
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
-}
-
-.tooltip-wrapper:hover .tooltip {
-  opacity: 1;
-}
-
 .hero-cta-group {
   display: flex;
   align-items: center;
@@ -256,10 +214,6 @@ import SectionWrapper from "../SectionWrapper.vue";
   color: var(--color-accent);
   border: 1.5px solid var(--color-accent);
   box-shadow: none;
-}
-
-.mobile-icon-label {
-  display: none;
 }
 
 @media (max-width: 768px) {
@@ -334,25 +288,6 @@ import SectionWrapper from "../SectionWrapper.vue";
     transform: scale(0.94);
     border-color: var(--color-accent);
     color: var(--color-accent);
-  }
-
-  .tooltip {
-    display: none;
-  }
-
-  .tooltip-wrapper {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.2rem;
-  }
-
-  .mobile-icon-label {
-    display: block;
-    font-size: 0.65rem;
-    font-weight: 600;
-    color: var(--color-text-muted);
-    letter-spacing: 0.02em;
   }
 
   .hero-image-ring img {
